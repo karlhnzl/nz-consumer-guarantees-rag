@@ -1,0 +1,5 @@
+pypdf>=5,<7
+langchain-chroma>=0.2,<2
+langchain-ollama>=0.3,<2
+streamlit>=1.40,<2
+colorama>=0.4.6,<1

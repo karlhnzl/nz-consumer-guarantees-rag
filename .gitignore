@@ -1,0 +1,23 @@
+.venv/
+__pycache__/
+*.pyc
+.streamlit/secrets.toml
+.chroma/
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+*.log
+.pytest_cache/
+.mypy_cache/
+model_comparison.json
+data/*.pdf
+data/**/*.pdf
+!data/consumer-guarantees-act-2026-01-24.pdf
+
+# Local archives and test-release copy
+.local-archive/
+.public-release/

@@ -1,0 +1,91 @@
+[
+  {
+    "id": "second_hand_quality",
+    "question": "Does the age and price of a second-hand washing machine affect acceptable quality?",
+    "expected_sections": [
+      "7"
+    ]
+  },
+  {
+    "id": "broken_fridge_remedy",
+    "question": "A refrigerator is faulty. What can I ask the seller to do?",
+    "expected_sections": [
+      "18",
+      "19"
+    ]
+  },
+  {
+    "id": "serious_failure_refund",
+    "question": "If a fault cannot be fixed or is serious, can I reject the goods for a refund?",
+    "expected_sections": [
+      "18",
+      "21",
+      "23"
+    ]
+  },
+  {
+    "id": "wrong_product_description",
+    "question": "The product I received does not match the description I bought it under. What guarantee applies?",
+    "expected_sections": [
+      "9"
+    ]
+  },
+  {
+    "id": "service_price",
+    "question": "What price applies to a service when no price was agreed?",
+    "expected_sections": [
+      "31"
+    ]
+  },
+  {
+    "id": "late_plumber",
+    "question": "My plumber did not finish the work within a reasonable time. What are my rights?",
+    "expected_sections": [
+      "30",
+      "32"
+    ]
+  },
+  {
+    "id": "failed_service_cancel",
+    "question": "When can I cancel a service because the failure is substantial?",
+    "expected_sections": [
+      "32",
+      "36"
+    ]
+  },
+  {
+    "id": "spare_parts",
+    "question": "Must manufacturers make replacement parts available for a reasonable period?",
+    "expected_sections": [
+      "12"
+    ]
+  },
+  {
+    "id": "consumer_gift",
+    "question": "Can a person who receives goods as a gift claim rights against the supplier?",
+    "expected_sections": [
+      "24"
+    ]
+  },
+  {
+    "id": "goods_purpose",
+    "question": "I told the seller what I needed the goods for. Must they suit that purpose?",
+    "expected_sections": [
+      "8"
+    ]
+  },
+  {
+    "id": "supplier_delivery",
+    "question": "What protection applies if a trader arranges a delivery that arrives late?",
+    "expected_sections": [
+      "5A"
+    ]
+  },
+  {
+    "id": "section_43",
+    "question": "Explain section 43 of the Consumer Guarantees Act.",
+    "expected_sections": [
+      "43"
+    ]
+  }
+]

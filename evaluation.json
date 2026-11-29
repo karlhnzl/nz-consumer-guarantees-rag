@@ -1,0 +1,95 @@
+[
+  {
+    "id": "goods_quality",
+    "question": "What guarantee applies to the acceptable quality of goods?",
+    "expected_sections": [
+      "6",
+      "7"
+    ]
+  },
+  {
+    "id": "durability",
+    "question": "Must consumer goods be durable?",
+    "expected_sections": [
+      "7"
+    ]
+  },
+  {
+    "id": "delivery",
+    "question": "What if a business delivers goods late or damaged?",
+    "expected_sections": [
+      "5A"
+    ]
+  },
+  {
+    "id": "description",
+    "question": "What if a product does not match its description?",
+    "expected_sections": [
+      "9"
+    ]
+  },
+  {
+    "id": "goods_remedies",
+    "question": "What remedies are available when goods fail a guarantee?",
+    "expected_sections": [
+      "18",
+      "19"
+    ]
+  },
+  {
+    "id": "serious_goods",
+    "question": "When is a problem with goods a failure of substantial character?",
+    "expected_sections": [
+      "21"
+    ]
+  },
+  {
+    "id": "refund",
+    "question": "Can I get a refund after rejecting faulty goods?",
+    "expected_sections": [
+      "23"
+    ]
+  },
+  {
+    "id": "service_care",
+    "question": "What standard of care and skill must a service meet?",
+    "expected_sections": [
+      "28"
+    ]
+  },
+  {
+    "id": "service_time",
+    "question": "Does a service have to be completed within a reasonable time?",
+    "expected_sections": [
+      "30"
+    ]
+  },
+  {
+    "id": "service_remedy",
+    "question": "What can I do if a service fails a guarantee?",
+    "expected_sections": [
+      "32"
+    ]
+  },
+  {
+    "id": "private_sale",
+    "question": "Does the Act apply to goods supplied otherwise than in trade?",
+    "expected_sections": [
+      "41"
+    ]
+  },
+  {
+    "id": "contracting_out",
+    "question": "Can a business contract out of the Act?",
+    "expected_sections": [
+      "43"
+    ]
+  },
+  {
+    "id": "exact_section",
+    "question": "What does section 29 say?",
+    "expected_sections": [
+      "29"
+    ]
+  }
+]
