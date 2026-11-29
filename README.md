@@ -30,7 +30,7 @@ python -m venv .venv
 .\.venv\Scripts\python.exe cli.py
 ```
 
-The first run extracts the included Act PDF and builds the local `.chroma` index. Later runs reuse it. Initial downloads require internet access; the default setup runs locally afterwards. Type a question and press Enter, use `sources` to inspect retrieved passages, and `q` to quit. Prompts appear in bright cyan and assistant replies in soft yellow on supported terminals; set `NO_COLOR` to disable colour.
+The first run extracts the included Act PDF and builds the local `.chroma` index. Later runs reuse it. Initial downloads require internet access; the default setup runs locally afterwards. Type a question and press Enter, use `sources` to inspect retrieved passages, and `q` to quit. Prompts and typed input appear in bright cyan; assistant replies and source passages appear in soft yellow, and the source reminder appears orange on terminals that support it. Set `NO_COLOR` to disable colour.
 
 ## Example questions
 

@@ -21,6 +21,7 @@ HOST = os.environ.get("OLLAMA_HOST", "http://localhost:11434")
 MODEL = os.environ.get("OLLAMA_MODEL", "qwen3.5:4b")
 EMBED_MODEL = os.environ.get("EMBED_MODEL", "mxbai-embed-large")
 INDEX_VERSION = "subsections-clean-v5"
+ORANGE = "\x1b[38;5;208m"
 
 
 def collection_name(path, embedding_model):
@@ -57,6 +58,17 @@ def colour_text(text, colour, enabled):
     return f"{colour}{text}{Style.RESET_ALL}" if enabled else text
 
 
+def read_question(colour_enabled):
+    """Keep the input colour active while the terminal echoes typed characters."""
+    if colour_enabled:
+        print(Fore.LIGHTCYAN_EX, end="", flush=True)
+    try:
+        return input("\nYou: ").strip()
+    finally:
+        if colour_enabled:
+            print(Style.RESET_ALL, end="", flush=True)
+
+
 def main():
     # PDF text can contain Unicode characters absent from Windows legacy code pages.
     for stream in (sys.stdout, sys.stderr):
@@ -78,7 +90,7 @@ def main():
     disclaimer_shown = False
     while True:
         try:
-            question = input(colour_text("\nYou: ", Fore.LIGHTCYAN_EX, colour_enabled)).strip()
+            question = read_question(colour_enabled and sys.stdin.isatty())
         except (EOFError, KeyboardInterrupt):
             print("\nGoodbye.")
             return 0
@@ -89,10 +101,10 @@ def main():
             continue
         if question.lower() == "sources":
             if not last_sources:
-                print("No passages have been retrieved yet.")
+                print(colour_text("No passages have been retrieved yet.", Fore.LIGHTYELLOW_EX, colour_enabled))
             for source in last_sources:
                 label = f"[PDF page {source.page}] Act section {source.section}: {source.title}"
-                print(f"\n{label}\n{source.text}")
+                print(colour_text(f"\n{label}\n{source.text}", Fore.LIGHTYELLOW_EX, colour_enabled))
             continue
         try:
             # Include the previous question for brief conversational follow-ups.
@@ -151,7 +163,7 @@ def main():
             for warning in warnings:
                 print("\nCITATION WARNING: " + warning)
             last_sources = sources
-            print("\nType 'sources' to inspect the retrieved passages. Check cited pages and current law.")
+            print(colour_text("\nType 'sources' to inspect the retrieved passages. Check cited pages and current law.", ORANGE, colour_enabled))
             history.extend([{"role": "user", "content": question}, {"role": "assistant", "content": answer}])
         except Exception as exc:
             print(f"\nCould not answer: {exc}\nCheck Ollama is running and the models are available.", file=sys.stderr)
