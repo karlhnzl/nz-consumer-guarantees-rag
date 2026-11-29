@@ -123,3 +123,9 @@ Ollama must be running for vector evaluation. Add `--lexical-only` for keyword-o
 ## Limitations
 
 This is a small local research tool, not legal advice or a complete legal database. The snapshot can become outdated, PDF extraction can contain errors, and the model or templates can omit important qualifications. Check current law and seek appropriate advice before relying on an answer.
+
+## Licence and legislation source
+
+The project code is available under the [MIT License](LICENSE). Third-party dependencies and models have their own licences.
+
+The bundled Consumer Guarantees Act 1993 PDF is a separate legislative source, not project-authored code. It is a snapshot as at 24 January 2026 from [New Zealand Legislation](https://www.legislation.govt.nz/act/public/1993/91/en/latest/); consult that site for the current Act.
