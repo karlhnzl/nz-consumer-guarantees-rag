@@ -10,7 +10,7 @@ The assistant is a learning aid, not a lawyer. Its answers can be incomplete or 
 
 A local Python assistant for basic questions about New Zealand’s **Consumer Guarantees Act 1993**. It searches the included Act and returns source-page references in a terminal chat.
 
-- **Chat model:** `llama3.2` via Ollama
+- **Chat model:** `qwen3.5:4b` via Ollama
 - **Embeddings:** `mxbai-embed-large` via Ollama
 - **Search:** BM25 keyword and Chroma vector search
 - **Vector store:** Chroma via LangChain, persisted locally
@@ -23,7 +23,7 @@ A local Python assistant for basic questions about New Zealand’s **Consumer Gu
 Install Python 3.10–3.13 and [Ollama](https://ollama.com/). Start Ollama, then run these commands in PowerShell from the project folder:
 
 ```powershell
-ollama pull llama3.2
+ollama pull qwen3.5:4b
 ollama pull mxbai-embed-large
 python -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
@@ -42,19 +42,27 @@ The first run extracts the included Act PDF and builds the local `.chroma` index
 ## How it works
 
 ```mermaid
-flowchart LR
-    A[Act PDF] --> I[Local Chroma index]
-    Q[Question] --> R[Keyword and vector retrieval]
-    I --> R
-    R --> P[Selected passages]
-    P --> M[Ollama or source-based answer]
-    M --> C[Citation checks]
-    C --> U[Answer and page references]
+flowchart TD
+    subgraph Startup
+        direction LR
+        A[Act PDF] --> P[Extract and chunk passages]
+        P --> I[Open or build Chroma index]
+    end
+
+    subgraph Each_question[Each question]
+        direction LR
+        Q[User question] --> S[Hybrid keyword and vector search]
+        S --> R[Select relevant passages]
+        R --> M[Generate answer or select template]
+        M --> C[Check citations]
+        C --> U[Display response and page references]
+    end
+    Startup --> Each_question
 ```
 
 The app extracts sections and subsections from the PDF, creates embeddings with Ollama and stores them in Chroma. It combines keyword and vector ranking, with targeted source selection and conditional templates for some common questions. Other questions are answered by the local model using retrieved text. The first reply includes a link to the legislation.
 
-`[PDF page N]` refers to a physical page of the bundled PDF. Citation checks flag missing or unretrieved pages. The model gets one retry if its citations fail; if that still fails, the CLI displays source-based information or a list of retrieved sections rather than an uncited draft. These checks **do not establish that a passage supports a claim or that an answer is correct**.
+`[PDF page N]` refers to a physical page of the bundled PDF. Citation checks flag missing or unretrieved pages and, when a section and citation occur in the same sentence, check that a cited page contains a retrieved passage for that section. The model gets one retry if its citations fail; if that still fails, the CLI displays source-based information or a list of retrieved sections rather than an uncited draft. These checks **do not establish that a passage supports a claim or that an answer is correct**.
 
 ## Project layout
 
@@ -80,15 +88,15 @@ The optional Streamlit prototype can be started with `streamlit run app.py` in a
 | Environment variable | Default | Purpose |
 | --- | --- | --- |
 | `OLLAMA_HOST` | `http://localhost:11434` | Ollama endpoint |
-| `OLLAMA_MODEL` | `llama3.2` | Chat model |
+| `OLLAMA_MODEL` | `qwen3.5:4b` | Chat model |
 | `EMBED_MODEL` | `mxbai-embed-large` | Embedding model |
 | `CHROMA_DIR` | `.chroma` in the project folder | Persistent index location |
 
 For example, install and select another model in PowerShell:
 
 ```powershell
-ollama pull qwen3.5:4b
-$env:OLLAMA_MODEL = "qwen3.5:4b"
+ollama pull llama3.2
+$env:OLLAMA_MODEL = "llama3.2"
 .\.venv\Scripts\python.exe cli.py
 ```
 

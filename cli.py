@@ -18,7 +18,7 @@ ROOT = Path(__file__).resolve().parent
 PDF = ROOT / "data" / "consumer-guarantees-act-2026-01-24.pdf"
 INDEX = os.environ.get("CHROMA_DIR", str(ROOT / ".chroma"))
 HOST = os.environ.get("OLLAMA_HOST", "http://localhost:11434")
-MODEL = os.environ.get("OLLAMA_MODEL", "llama3.2")
+MODEL = os.environ.get("OLLAMA_MODEL", "qwen3.5:4b")
 EMBED_MODEL = os.environ.get("EMBED_MODEL", "mxbai-embed-large")
 INDEX_VERSION = "subsections-clean-v5"
 

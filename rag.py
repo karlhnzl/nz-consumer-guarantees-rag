@@ -508,7 +508,7 @@ def validate_goods_answer(answer, sources):
 
 
 def check_citations(answer, chunks):
-    """Check cited Act pages and sections were retrieved, not legal correctness."""
+    """Check citation labels and section/page relationships, not legal correctness."""
     allowed = {c.page for c in chunks if c.source == "act"}
     cited = {int(n) for n in re.findall(r"\[PDF page (\d+)\]", answer, re.I)}
     warnings = []
@@ -522,6 +522,24 @@ def check_citations(answer, chunks):
     unknown = sorted(referenced - {c.section for c in chunks if c.source == "act" and c.section})
     if unknown:
         warnings.append("Referenced sections not in retrieved Act passages: " + ", ".join(unknown) + ".")
+    # A retrieved page is not necessarily a page for the section mentioned in
+    # the same sentence. Check this association without pretending to validate
+    # whether the passage actually entails the surrounding legal claim.
+    section_pages = {}
+    for chunk in chunks:
+        if chunk.source == "act" and chunk.section:
+            section_pages.setdefault(chunk.section.upper(), set()).add(chunk.page)
+    sentences = re.split(r"(?<=[!?])\s+|(?<!\bs)(?<=\.)\s+|\n+", answer, flags=re.I)
+    mismatches = set()
+    for sentence in sentences:
+        pages = {int(n) for n in re.findall(r"\[PDF page (\d+)\]", sentence, re.I)}
+        sections = {s.upper() for s in re.findall(r"\b(?:section|sections|s\.)\s+(\d{1,2}[a-z]?)\b", sentence, re.I)}
+        for section in sections:
+            if pages and section in section_pages and not pages & section_pages[section]:
+                mismatches.add(section)
+    for section in sorted(mismatches):
+        warnings.append(f"Section {section} is cited with a page that does not contain its retrieved passage; retrieved page(s): "
+                        + ", ".join(map(str, sorted(section_pages[section]))) + ".")
     if not cited:
         warnings.append("No valid [PDF page N] citation was found.")
     return warnings
@@ -559,7 +577,8 @@ def generate_cited_answer(question, history, chunks, base_url, model, validator=
         {"role": "user", "content": (
             "Rewrite your answer using only the excerpts above. Cite each legal claim using "
             "the exact format [PDF page N], where N is one of these retrieved pages: "
-            + ", ".join(map(str, pages)) + ". Do not invent citations, sections or facts. "
+            + ", ".join(map(str, pages)) + ". Citation problems to correct: "
+            + "; ".join(issues) + " Use a page belonging to the cited section. Do not invent citations, sections or facts. "
             "If the excerpts do not answer the question, say so.")},
     ]
     try:

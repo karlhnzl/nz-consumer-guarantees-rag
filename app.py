@@ -15,7 +15,7 @@ def load_document():
 
 with st.sidebar:
     st.header("Local model")
-    model = st.text_input("Ollama model", value=os.environ.get("OLLAMA_MODEL", "qwen2.5:7b"))
+    model = st.text_input("Ollama model", value=os.environ.get("OLLAMA_MODEL", "qwen3.5:4b"))
     base_url = st.text_input("Ollama address", value=os.environ.get("OLLAMA_HOST", "http://localhost:11434"))
     st.caption("Your question and retrieved passages are sent to this Ollama address. Keep the default for local use.")
     st.header("Source")
