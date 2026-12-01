@@ -49,40 +49,6 @@ Entering `sources` displays the retrieved passages from the Act:
 
 ![CLI showing passages retrieved by the sources command](docs/images/electric-bike-sources.png)
 
-The following is an excerpt from a local run using an electric-bike question. The `sources` command returned additional passages beyond the one shown here.
-
-```text
-You: I have an electric bike I bought about 2 years ago for $1500. The battery
-now lasts only 20 minutes, although it was advertised as lasting 6 hours.
-What sections can I use in my tribunal hearing?
-
-Assistant: The following sections may be relevant to your hearing; which ones
-apply depends on the purchase, the statement made and the evidence of the fault:
-
-* Sections 6–7: acceptable quality, including reasonable durability and
-  relevant representations [PDF page 11].
-* Section 9: whether goods supplied by description correspond with that
-  description [PDF page 14]. Section 8: fitness for a particular purpose made
-  known to or represented by the supplier, subject to the Act's reliance
-  conditions [PDF page 14].
-* Sections 13–14: a manufacturer's express guarantee may be relevant if the
-  statement qualifies and is binding under section 14. Who made the statement
-  and how it was given matter; an advertisement is not automatically such a
-  guarantee [PDF page 15] [PDF page 16].
-* Sections 18, 20–21 and 23: possible supplier remedies and the conditions for
-  rejecting goods. A refund or replacement is not automatic [PDF page 17]
-  [PDF page 18] [PDF page 19] [PDF page 20].
-
-Keep the original advertisement or sales statement, any stated test conditions,
-purchase and repair records, and evidence of battery performance and usage.
-
-You: sources
-
-[PDF page 11] Act section 6: Guarantee as to acceptable quality
-(1) Subject to section 41, where goods are supplied to a consumer there is a
-guarantee that the goods are of acceptable quality.
-```
-
 The first response also displays a link to the current Act and a general-information disclaimer. Answers can vary, and citations should be checked against the source.
 
 ## How it works
