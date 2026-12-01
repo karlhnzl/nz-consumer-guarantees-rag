@@ -112,6 +112,18 @@ The local default keeps questions and retrieved text on your machine. If you con
 
 Ollama must be running for vector evaluation. Add `--lexical-only` for keyword-only evaluation or `--k` to change the result cutoff. The section-recall metric measures retrieval, not legal accuracy. The datasets were inspected during development and are not blind tests; see [EVALUATION.md](EVALUATION.md). For a guide to the individual automated test files, see [tests/README.md](tests/README.md).
 
+## Future improvements
+
+Ideas for future development include:
+
+- Expand the evaluation set with more realistic consumer questions across faulty goods, services, delivery, warranties and remedies, including questions with missing or ambiguous facts.
+- Develop an independent set of test cases and review both retrieval and answer quality against the Act, including whether citations support the claims made.
+- Explore adding relevant, publicly available Disputes Tribunal decisions as a separate source of examples of how the Act has been applied. Clearly identify each decision and distinguish its facts and outcome from the legislation.
+- Improve retrieval and citations across multiple sources, so answers identify whether a passage comes from the Act or a decision and link back to the original document.
+- Investigate ways to keep the legislation snapshot up to date and compare further local models for accuracy, response time and hardware requirements.
+
+These are potential additions, not current features. The app currently retrieves from the bundled Act only; adding examples to the evaluation set would test the app rather than train its model.
+
 ## Troubleshooting
 
 - **Ollama unavailable:** Start Ollama and check `OLLAMA_HOST`.
